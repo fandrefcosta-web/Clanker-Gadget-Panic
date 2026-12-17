@@ -1,0 +1,65 @@
+/* ============================================================
+   Clanker: Gadget Panic! — page layout
+   The canvas renders at a fixed 960x540; game.js sets its CSS
+   size so it fills the window while keeping the 16:9 ratio.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #2a1f4d 0%, #120c24 70%, #0a0716 100%);
+  color: #f6e7c8;
+  font-family: "Courier New", monospace;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  display: block;
+  /* Fallback sizing before JS runs */
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #2f7fe0;
+  /* Keep pixel art crisp when scaled */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+  touch-action: none;            /* touch controls: no scrolling or zooming */
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    0 0 0 3px #1b1233,
+    0 0 0 6px #f0a830,
+    0 0 0 9px #1b1233,
+    0 18px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Small screens: drop the frame so the game uses every pixel */
+@media (max-width: 700px), (max-height: 420px) {
+  #game {
+    box-shadow: none;
+  }
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 18px;
+}
